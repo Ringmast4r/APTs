@@ -61,6 +61,8 @@ To change what the list says about a group, edit its lines in [`data/groups.json
 
 ## Notices
 
+**The scripts.** The Python files in `tools/` are under the [MIT licence](../LICENSE). That licence does not cover what the list says, whose notices follow, or the pictures ([`docs/media/LICENSE.txt`](media/LICENSE.txt)).
+
 **MITRE ATT&CK.** Parts of this list (group names, other names, group numbers and the sentences marked MITRE ATT&CK) come from MITRE ATT&CK®.
 
 > The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.

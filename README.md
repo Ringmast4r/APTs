@@ -218,7 +218,7 @@ flowchart LR
 - **"Not stated" means not stated.** 556 groups have no country in any of the three catalogs, and the list does not guess one. What kind of group it is, the entry says in the catalog's own sentence.
 - **Names are printed as the catalogs print them,** crude ones too: a name you cannot search for is no use in a reference.
 - **For defence, research and authorized testing.** Knowing who a name belongs to is where an investigation starts. Nothing here helps anyone break into anything.
-- **Whose work this is.** Parts of the list come from MITRE ATT&CK®: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. Other parts come from the MISP galaxy (CC0 1.0) and from Microsoft's threat actor names (CC BY 4.0). The flags are from flag-icons (MIT). The full notices are in [docs/sources.md](docs/sources.md). The pictures belong to Ringmast4r: see [`docs/media/LICENSE.txt`](docs/media/LICENSE.txt). None of those projects has looked at this list, and it is not from any of them.
+- **Whose work this is.** The scripts in `tools/` are under the [MIT licence](LICENSE). The list and the pictures are not. Parts of the list come from MITRE ATT&CK®: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. Other parts come from the MISP galaxy (CC0 1.0) and from Microsoft's threat actor names (CC BY 4.0). The flags are from flag-icons (MIT). The full notices are in [docs/sources.md](docs/sources.md). The pictures belong to Ringmast4r: see [`docs/media/LICENSE.txt`](docs/media/LICENSE.txt). None of those projects has looked at this list, and it is not from any of them.
 
 <br>
 
