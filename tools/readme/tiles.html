@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>APT // Master List: the README tiles</title>
+<!-- One tile for each thing the repository does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the windows is typed here by hand:
+       demo-run.tsv            what the tools printed, written by record_demo.py. A window shows the lines of one command
+       ../../data/stats.json   the numbers, written by tools/build_list.py
+       ../../data/groups.json  the list itself: the rows of the fourth tile and the lines of the fifth are read from it -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #D9479F; --hot: #f58fcd; --ink: #faf0f6; --soft: #d2b7c8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(217,71,159,.40);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(190,50,140,.36), transparent 72%), linear-gradient(180deg, #0a0409 0%, #1a0a15 62%, #0c050a 100%); }
+  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(217,71,159,.75), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #ffe3f3; background: rgba(217,71,159,.14); border: 1px solid rgba(217,71,159,.66); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #0c060b; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(240,124,195,.40), 0 44px 50px -22px #000, 0 0 90px -14px rgba(217,71,159,.72); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #2a1424, #1a0c16); border-bottom: 1px solid rgba(240,124,195,.20); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #4d2c43; flex: none; }
+  .bar i:first-child { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #dba6c6; white-space: nowrap; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 11.2px/1.50 'DM Mono', monospace; color: #f1e4ec; white-space: pre; overflow: hidden; }
+  pre.wrap { white-space: pre-wrap; word-break: break-word; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #6ee79a; }
+  pre i { font-style: normal; color: #a98aa0; }
+  .bars { padding: 13px 18px 15px; }
+  .bars div { display: grid; grid-template-columns: 172px 1fr 44px; align-items: center; gap: 12px; font-size: 12.6px; line-height: 2.08; white-space: nowrap; }
+  .bars span { color: #f1e4ec; display: flex; align-items: center; gap: 8px; }
+  .bars img { width: 19px; height: 14px; border-radius: 2px; flex: none; }
+  .bars em { display: block; height: 11px; border-radius: 3px; box-shadow: 0 0 10px -2px currentColor; background: currentColor; }
+  .bars b { font-weight: 500; color: #fff; text-align: right; }
+  .page { background: #0d1117; }
+  .page .art { display: block; width: 100%; height: 86px; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid #30363d; }
+  .page h4 { margin: 0; padding: 10px 16px 7px; font: 500 15px/1 'DM Mono', monospace; color: #fff; }
+  .page h4 small { font-weight: 400; font-size: 11px; color: #9198a1; margin-left: 10px; }
+  .page table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11.3px; line-height: 1.9; }
+  .page td { padding: 0 8px 0 16px; border-top: 1px solid #30363d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d1d7e0; }
+  .page td:first-child { width: 150px; color: #4493f8; } .page td:nth-child(2) { width: 132px; } .page td:nth-child(3) { color: #9198a1; }
+  .page td img { width: 17px; height: 13px; vertical-align: -2px; margin-right: 6px; border-radius: 2px; }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(217,71,159,.40);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(190,50,140,.42), transparent 72%), linear-gradient(180deg, #0a0409 0%, #1a0a15 70%, #0c050a 100%); }
+  .foot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foot img { position: absolute; left: 150px; top: 8px; height: 174px; z-index: 2; }
+  .foot div { position: absolute; left: 486px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(217,71,159,.85); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-every-name">
+  <div class="text">
+    <div class="no">01 <b>//</b> every_name</div>
+    <h3>One group, every name</h3>
+    <p>Every company that tracks a group gives it a name of its own. Ask for any of them, in any spelling, and get the group, what the list says about it and all its other names.</p>
+    <div class="chips"><span data-n="groups"> groups</span><span data-n="names"> names</span><span>"APT 28" = "apt-28"</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 62px; width: 612px"><div class="bar"><i></i><i></i><i></i><span data-cmd="1"></span></div><pre data-run="1" style="font-size: 10px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-placed-in">
+  <div class="text">
+    <div class="no">02 <b>//</b> placed_in</div>
+    <h3>Where they are placed</h3>
+    <p>The country a group is said to work from, where the list or a catalog names one. Criminal groups are counted as crime. Where nobody names a country, the list says so and does not guess.</p>
+    <div class="chips"><span id="n-countries"></span><span id="n-placed"></span><span id="n-none"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 44px; width: 600px"><div class="bar"><i></i><i></i><i></i><span>data/stats.json &gt; groups by where they are placed</span></div><div class="bars" id="bars"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-catalogs">
+  <div class="text">
+    <div class="no">03 <b>//</b> catalogs</div>
+    <h3>Held against three catalogs</h3>
+    <p>A script reads the groups of MITRE ATT&amp;CK, the MISP galaxy and Microsoft's names again, and looks for every one of their names in the list. Run it next year to see what is new.</p>
+    <div class="chips"><span id="n-mitre"></span><span id="n-misp"></span><span id="n-ms"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 128px; width: 604px"><div class="bar"><i></i><i></i><i></i><span data-cmd="3"></span></div><pre data-run="3" style="font-size: 10.4px; line-height: 2.1"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-the-list">
+  <div class="text">
+    <div class="no">04 <b>//</b> the_list</div>
+    <h3>One page, A to Z</h3>
+    <p>Every group once, with the country and every other name, on a single page you can search. Its name leads to its own entry: who is said to be behind it, since when, what it goes after.</p>
+    <div class="chips"><span>apts.md</span><span id="n-pages"></span><span>Ctrl+F any name</span></div>
+  </div>
+  <div class="stage">
+    <div class="win page" style="left: 14px; top: 30px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>apts.md</span></div>
+      <img class="art" src="../../APT.png" alt="">
+      <h4>S <small id="s-count"></small></h4>
+      <table id="rows"></table>
+    </div>
+  </div>
+</section>
+
+<section class="tile" id="tile-the-data">
+  <div class="text">
+    <div class="no">05 <b>//</b> the_data</div>
+    <h3>The list is a file</h3>
+    <p>One file holds the list, one line for each fact, and every other name says where it came from: the list itself, MITRE, MISP or Microsoft. The pages are made from it.</p>
+    <div class="chips"><span>data/groups.json</span><span>no database</span><span>Python, standard library</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 40px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>data/groups.json &gt; Volt Typhoon</span></div><pre class="wrap" id="json" style="font-size: 10.2px; line-height: 1.52"></pre></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>APT<em>//</em>Master List</strong><small id="foot-line"></small></div>
+</section>
+
+<script type="module">
+  const BANDS = { China: '#ff5a5f', Russia: '#5aa9ff', Iran: '#46d39a', 'North Korea': '#ffb347', countries: '#c9a0ff', crime: '#ffffff', other: '#b48aa8', none: '#8d6f86' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), n = x => x.toLocaleString('en-US');
+  const stats = await (await fetch('../../data/stats.json')).json();
+  const groups = await (await fetch('../../data/groups.json')).json();
+  const raw = await (await fetch('../../data/groups.json')).text();
+
+  // the picture behind every tile: the lines of a globe, and lights in the colours of its bands
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const colours = Object.values(BANDS);
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(60 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    const cx = W * gx, cy = H * 0.86, RR = foot ? 250 : 380;
+    for (let i = 1; i <= 7; i++) {                                  // parallels, then meridians
+      const lat = i / 8 * Math.PI / 2;
+      x.beginPath(); x.ellipse(cx, cy - RR * Math.sin(lat) * 0.96, RR * Math.cos(lat), RR * Math.cos(lat) * 0.20, 0, 0, Math.PI * 2);
+      x.strokeStyle = `rgba(217,71,159,${0.26 - i * 0.022})`; x.lineWidth = 1.2; x.stroke();
+    }
+    for (let i = -4; i <= 4; i++) {
+      x.beginPath(); x.ellipse(cx, cy, Math.abs(RR * Math.sin(i / 5 * Math.PI / 2)) + 0.5, RR * 0.96, 0, Math.PI, Math.PI * 2);
+      x.strokeStyle = 'rgba(217,71,159,.13)'; x.lineWidth = 1.1; x.stroke();
+    }
+    for (let i = 0; i < (foot ? 60 : 120); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.0 * r() ** 3, col = colours[Math.floor(r() * colours.length)], g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      const [cr, cg, cb] = [1, 3, 5].map(j => parseInt(col.slice(j, j + 2), 16)), a = 0.30 + 0.45 * r();
+      g.addColorStop(0, `rgba(${cr},${cg},${cb},${a})`); g.addColorStop(0.35, `rgba(${cr},${cg},${cb},${a * 0.35})`); g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  // the terminal windows: lines of the recording, coloured but not changed
+  const paint = line => esc(line)
+    .replace(/^(ok)(\s)/, '<s>$1</s>$2')
+    .replace(/^(  (?:Attribution|Aliases|Active|Targets|Notable|About|Catalogs|See))(\s)/, '<i>$1</i>$2')
+    .replace(/^(\S.*?)(   \(also called .*\))$/, '<b>$1</b><i>$2</i>');
+  const run = (await (await fetch('demo-run.tsv')).text()).replace(/\n$/, '').split('\n').map(l => { const p = l.split('\t'); return [+p[0], +p[1], p.slice(2).join('\t')]; });
+  for (const span of document.querySelectorAll('[data-cmd]')) span.textContent = run.find(r => r[0] === +span.dataset.cmd && r[1] < 0)[2];
+  for (const pre of document.querySelectorAll('pre[data-run]')) {
+    const lines = run.filter(r => r[0] === +pre.dataset.run && r[1] >= 0).map(r => r[2]);
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    pre.innerHTML = lines.map(paint).join('\n');
+  }
+
+  // numbers
+  for (const s of document.querySelectorAll('[data-n]')) s.textContent = n(stats[s.dataset.n]) + s.textContent;
+  document.getElementById('n-countries').textContent = stats.countries.length + ' countries';
+  document.getElementById('n-placed').textContent = n(stats.with_country) + ' groups placed';
+  document.getElementById('n-none').textContent = n(stats.not_stated) + ' not stated';
+  const cat = stats.catalogs;
+  document.getElementById('n-mitre').textContent = `MITRE ATT&CK ${cat.mitre.version}`;
+  document.getElementById('n-misp').textContent = `MISP galaxy ${cat.misp.version}`;
+  document.getElementById('n-ms').textContent = `Microsoft: ${cat.microsoft.groups} actors`;
+  document.getElementById('n-pages').textContent = stats.letters + ' pages of entries';
+  document.getElementById('foot-line').innerHTML = ['Ringmast4r', `${n(stats.groups)} groups`, 'every name they go by'].join('<em>·</em>');
+
+  // where the groups are placed: the four largest countries, the rest together, crime, other, not stated
+  const named = ['China', 'Russia', 'Iran', 'North Korea'], rest = stats.countries.filter(c => !named.includes(c.name));
+  const bars = [...stats.countries.filter(c => named.includes(c.name)).map(c => [c.name, c.groups, BANDS[c.name], c.code]),
+    [`${rest.length} more countries`, rest.reduce((a, c) => a + c.groups, 0), BANDS.countries], ['Crime', stats.crime, BANDS.crime],
+    ['Other', stats.other, BANDS.other], ['Not stated', stats.not_stated, BANDS.none]];
+  const most = Math.max(...bars.map(b => b[1]));
+  document.getElementById('bars').innerHTML = bars.map(([name, count, colour, code]) =>
+    `<div><span>${code ? `<img src="../../docs/flags/${code.toLowerCase()}.svg" alt="">` : ''}${name}</span><em style="color:${colour}; width:${Math.max(1.2, count / most * 100)}%"></em><b>${n(count)}</b></div>`).join('');
+
+  // the list page: the first rows of the letter S, as apts.md has them
+  const letterOf = g => g.name.normalize('NFKD').replace(/^[\[( ]+/, '')[0].toUpperCase();
+  const S = groups.filter(g => letterOf(g) === 'S'), flagged = S.filter(g => g.aliases.length).slice(0, 7);
+  const countryName = Object.fromEntries(stats.countries.map(c => [c.code, c.name]));
+  document.getElementById('s-count').textContent = `${S.length} groups`;
+  document.getElementById('rows').innerHTML = flagged.map(g => `<tr><td>${esc(g.name)}</td><td>${g.countries.length ? g.countries.map(c => `<img src="../../docs/flags/${c.toLowerCase()}.svg" alt="">${countryName[c] || c}`).join(' ') : esc(g.attribution)}</td><td>${esc(g.aliases.join(', '))}</td></tr>`).join('');
+
+  // the data file: the lines of one group, as they stand in the file
+  const from = raw.indexOf('  "name": "Volt Typhoon"'), to = raw.indexOf('\n }', from);
+  document.getElementById('json').innerHTML = esc(raw.slice(from, to)).replace(/^(\s*)("[a-z_]+")(:)/gm, '$1<u>$2</u>$3');
+
+  // nothing may be cut off: the capture stops when a text is wider or taller than its window (the page tile cuts long rows, as a browser would)
+  window.tooBig = () => [...document.querySelectorAll('pre, .bars span')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

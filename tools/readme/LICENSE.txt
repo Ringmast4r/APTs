@@ -1,0 +1,7 @@
+The drawings in this folder belong to Ringmast4r.
+
+hero.html, hero.js, type.html, tiles.html and demo.html draw the top hat, the globe of lights, the tiles and the terminal of the
+film. You may read them and learn from them, but please don't use the drawings for anything else.
+
+demo-run.tsv is what the tools printed when record_demo.py ran them. three.js and the typefaces in vendor/ come with their own
+licences, which are next to them.

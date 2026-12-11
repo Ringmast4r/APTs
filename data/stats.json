@@ -1,0 +1,233 @@
+{
+ "groups": 1167,
+ "names": 2849,
+ "checked": "2026-12-11",
+ "checked_long": "December 11, 2026",
+ "first_list": 185,
+ "added": 982,
+ "countries": [
+  {
+   "name": "China",
+   "code": "CN",
+   "groups": 243
+  },
+  {
+   "name": "Russia",
+   "code": "RU",
+   "groups": 84
+  },
+  {
+   "name": "Iran",
+   "code": "IR",
+   "groups": 59
+  },
+  {
+   "name": "North Korea",
+   "code": "KP",
+   "groups": 33
+  },
+  {
+   "name": "Turkey",
+   "code": "TR",
+   "groups": 8
+  },
+  {
+   "name": "Ukraine",
+   "code": "UA",
+   "groups": 8
+  },
+  {
+   "name": "Israel",
+   "code": "IL",
+   "groups": 7
+  },
+  {
+   "name": "Palestine",
+   "code": "PS",
+   "groups": 7
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "groups": 6
+  },
+  {
+   "name": "Vietnam",
+   "code": "VN",
+   "groups": 6
+  },
+  {
+   "name": "Brazil",
+   "code": "BR",
+   "groups": 5
+  },
+  {
+   "name": "Pakistan",
+   "code": "PK",
+   "groups": 5
+  },
+  {
+   "name": "United States",
+   "code": "US",
+   "groups": 4
+  },
+  {
+   "name": "Belarus",
+   "code": "BY",
+   "groups": 3
+  },
+  {
+   "name": "Indonesia",
+   "code": "ID",
+   "groups": 3
+  },
+  {
+   "name": "Syria",
+   "code": "SY",
+   "groups": 3
+  },
+  {
+   "name": "United Arab Emirates",
+   "code": "AE",
+   "groups": 3
+  },
+  {
+   "name": "France",
+   "code": "FR",
+   "groups": 2
+  },
+  {
+   "name": "Iraq",
+   "code": "IQ",
+   "groups": 2
+  },
+  {
+   "name": "Italy",
+   "code": "IT",
+   "groups": 2
+  },
+  {
+   "name": "Kazakhstan",
+   "code": "KZ",
+   "groups": 2
+  },
+  {
+   "name": "Lebanon",
+   "code": "LB",
+   "groups": 2
+  },
+  {
+   "name": "Malaysia",
+   "code": "MY",
+   "groups": 2
+  },
+  {
+   "name": "Morocco",
+   "code": "MA",
+   "groups": 2
+  },
+  {
+   "name": "Spain",
+   "code": "ES",
+   "groups": 2
+  },
+  {
+   "name": "Taiwan",
+   "code": "TW",
+   "groups": 2
+  },
+  {
+   "name": "Tunisia",
+   "code": "TN",
+   "groups": 2
+  },
+  {
+   "name": "Algeria",
+   "code": "DZ",
+   "groups": 1
+  },
+  {
+   "name": "Austria",
+   "code": "AT",
+   "groups": 1
+  },
+  {
+   "name": "Cambodia",
+   "code": "KH",
+   "groups": 1
+  },
+  {
+   "name": "Egypt",
+   "code": "EG",
+   "groups": 1
+  },
+  {
+   "name": "Kenya",
+   "code": "KE",
+   "groups": 1
+  },
+  {
+   "name": "Libya",
+   "code": "LY",
+   "groups": 1
+  },
+  {
+   "name": "Nigeria",
+   "code": "NG",
+   "groups": 1
+  },
+  {
+   "name": "Romania",
+   "code": "RO",
+   "groups": 1
+  },
+  {
+   "name": "South Korea",
+   "code": "KR",
+   "groups": 1
+  }
+ ],
+ "crime": 60,
+ "other": 35,
+ "not_stated": 556,
+ "with_country": 516,
+ "letters": 27,
+ "in_catalog": {
+  "mitre": 182,
+  "misp": 1102,
+  "microsoft": 176
+ },
+ "in_no_catalog": 2,
+ "catalogs": {
+  "mitre": {
+   "title": "MITRE ATT&CK",
+   "version": "20.1",
+   "groups": 182,
+   "names": 614,
+   "checked": "2026-12-11",
+   "new_groups": 6,
+   "joined": 176,
+   "names_added": 172
+  },
+  "misp": {
+   "title": "MISP galaxy",
+   "version": "361",
+   "groups": 1132,
+   "names": 2560,
+   "checked": "2026-12-11",
+   "new_groups": 939,
+   "joined": 193,
+   "names_added": 1034
+  },
+  "microsoft": {
+   "title": "Microsoft",
+   "version": "2c178d8bc657",
+   "groups": 184,
+   "names": 652,
+   "checked": "2026-12-11",
+   "new_groups": 37,
+   "joined": 147,
+   "names_added": 184
+  }
+ }
+}

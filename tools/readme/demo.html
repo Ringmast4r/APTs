@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>APT // Master List: the tools, played back</title>
+<!-- capture_demo.py films this page. It plays demo-run.tsv, the recording record_demo.py made of four commands: show(t) puts on
+     the screen what a terminal would show t seconds after the start. Each command is typed out letter by letter (that part is
+     the film's: nobody was typing), then its lines come at the moments the recording says they came. No line is typed here by hand. -->
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #080408; }
+  .frame { position: relative; width: 1200px; height: 720px; overflow: hidden;
+    background: radial-gradient(900px 420px at 50% 104%, rgba(217,71,159,.30), transparent 70%), linear-gradient(180deg, #080408 0%, #170a13 70%, #0a0509 100%); }
+  .win { position: absolute; left: 44px; right: 44px; top: 32px; bottom: 32px; border-radius: 14px; overflow: hidden; background: #0c060b;
+    box-shadow: 0 0 0 1.5px rgba(240,124,195,.38), 0 30px 60px -20px #000, 0 0 110px -20px rgba(217,71,159,.60); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(180deg, #2a1424, #1a0c16); border-bottom: 1px solid rgba(240,124,195,.20); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4d2c43; flex: none; }
+  .bar i:first-child { background: #D9479F; box-shadow: 0 0 8px #D9479F; }
+  .bar span { margin-left: 10px; font: 500 13px/1 'DM Mono', monospace; color: #dba6c6; }
+  .bar em { margin-left: auto; font: 500 13px/1 'DM Mono', monospace; font-style: normal; color: #96708a; }
+  .screen { position: absolute; left: 0; right: 0; top: 35px; bottom: 0; overflow: hidden; }
+  pre { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 14px 24px 16px; font: 400 15px/21px 'DM Mono', monospace; color: #f1e4ec; white-space: pre; }
+  pre.top { bottom: auto; top: 0; }
+  pre u { text-decoration: none; color: #f58fcd; }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #6ee79a; }
+  pre i { font-style: normal; color: #a98aa0; }
+  pre .cursor { display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: #f58fcd; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span>APTs: the list, asked from a terminal</span><em id="clock"></em></div>
+  <div class="screen"><pre id="out"></pre></div>
+</div></div>
+<script type="module">
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const paint = line => esc(line)
+    .replace(/^(ok)(\s)/, '<s>$1</s>$2')
+    .replace(/^(  (?:Attribution|Aliases|Active|Targets|Notable|About|Catalogs|See))(\s)/, '<i>$1</i>$2')
+    .replace(/^(\S.*?)(   \(also called .*\))$/, '<b>$1</b><i>$2</i>')
+    .replace(/^(\d[\d,]* groups .*)$/, '<b>$1</b>');
+  const PROMPT = '<u>you@lab:~/APTs$</u> ', KEY = 0.045, WAIT = 0.5, REST = 2.6;       // seconds for a letter, before Enter, to read the answer
+  const rows = (await (await fetch('demo-run.tsv')).text()).replace(/\n$/, '').split('\n').map(l => { const p = l.split('\t'); return [+p[0], +p[1], p.slice(2).join('\t')]; });
+  const cmds = [];
+  let t0 = 0.6;
+  for (const k of [...new Set(rows.map(r => r[0]))]) {
+    const mine = rows.filter(r => r[0] === k), text = mine.find(r => r[1] < 0)[2], lines = mine.filter(r => r[1] >= 0);
+    const enter = t0 + text.length * KEY + WAIT, end = enter + Math.max(0, ...lines.map(r => r[1]));
+    cmds.push({ text, lines, start: t0, enter, end });
+    t0 = end + REST;
+  }
+  const out = document.getElementById('out'), screen = out.parentElement, clock = document.getElementById('clock');
+  window.length = cmds[cmds.length - 1].end;
+  window.show = t => {
+    const lines = [], blink = Math.floor(t * 2) % 2 === 0 ? '<span class="cursor"></span>' : '';
+    let busy = false;
+    for (const c of cmds) {
+      if (t < c.start) break;
+      if (t < c.enter) { lines.push(PROMPT + '<b>' + esc(c.text.slice(0, Math.floor((t - c.start) / KEY))) + '</b><span class="cursor"></span>'); busy = true; break; }
+      lines.push(PROMPT + '<b>' + esc(c.text) + '</b>');
+      for (const r of c.lines) if (c.enter + r[1] <= t) lines.push(paint(r[2]));
+      if (t < c.end) { lines.push(blink); busy = true; break; }
+    }
+    if (!busy) lines.push(PROMPT + blink);
+    out.innerHTML = lines.join('\n');
+    out.className = out.offsetHeight < screen.clientHeight ? 'top' : '';     // fill from the top, then scroll like a terminal
+    clock.textContent = Math.min(t, window.length).toFixed(1) + ' s';
+  };
+  window.show(0);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

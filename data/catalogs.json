@@ -1,0 +1,32 @@
+{
+ "mitre": {
+  "title": "MITRE ATT&CK",
+  "version": "20.1",
+  "groups": 182,
+  "names": 614,
+  "checked": "2026-12-11",
+  "new_groups": 6,
+  "joined": 176,
+  "names_added": 172
+ },
+ "misp": {
+  "title": "MISP galaxy",
+  "version": "361",
+  "groups": 1132,
+  "names": 2560,
+  "checked": "2026-12-11",
+  "new_groups": 939,
+  "joined": 193,
+  "names_added": 1034
+ },
+ "microsoft": {
+  "title": "Microsoft",
+  "version": "2c178d8bc657",
+  "groups": 184,
+  "names": 652,
+  "checked": "2026-12-11",
+  "new_groups": 37,
+  "joined": 147,
+  "names_added": 184
+ }
+}

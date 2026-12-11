@@ -1,0 +1,23 @@
+0	-1.00	python tools/apt.py --count
+0	0.25	1,167 groups under 2,849 names
+1	-1.00	python tools/apt.py "Forest Blizzard"
+1	0.30	APT28   (also called "Forest Blizzard")
+1	0.30	  Attribution  Russia (GRU Unit 26165)
+1	0.30	  Aliases      Fancy Bear, Sofacy, Sednit, Forest Blizzard, Strontium, IRON TWILIGHT,
+1	0.30	               SNAKEMACKEREL, Swallowtail, Group 74, Pawn Storm, Tsar Team, Threat Group-4127,
+1	0.30	               TG-4127, FROZENLAKE, GruesomeLarch, SIG40, Grizzly Steppe, G0007, ATK5, Fighting
+1	0.30	               Ursa, ITG05, Blue Athena, TA422, T-APT-12, APT-C-20, UAC-0028, UAC-0001,
+1	0.30	               BlueDelta, LAKE RELIC, ATG2, Z-Lom Team, Operation Pawn Storm, CrisisFour,
+1	0.30	               HELLFIRE
+1	0.30	  Active       2004-Present
+1	0.30	  Targets      Government, military, elections
+1	0.30	  Notable      DNC hack (2016), Olympic Destroyer, VPNFilter
+1	0.30	  Catalogs     MITRE ATT&CK G0007 · MISP galaxy · Microsoft (Forest Blizzard)
+1	0.30	
+2	-1.00	python tools/apt.py --country Vietnam
+2	0.29	6 groups placed in Vietnam:
+2	0.29	  APT32, BatShadow, CoralRaider, PerSwaysion, Storm-1152, UNC6032
+3	-1.00	python tools/catalogs.py check
+3	2.79	ok       MITRE ATT&CK (version 20.1): 182 groups, 614 names, all in the list
+3	2.92	ok       MISP galaxy (version 361): 1132 groups, 2560 names, all in the list
+3	3.01	ok       Microsoft (file 2c178d8bc657): 184 groups, 652 names, all in the list

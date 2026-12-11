@@ -1,0 +1,7 @@
+The pictures in this folder belong to Ringmast4r, and so does APT.png at the top of the repository.
+
+The top hat, the globe of lights, the tiles and the film: you may show them when you write about this project or link to
+it. Please don't use them for anything else, don't change them and don't sell them.
+
+The two typefaces in them, Cinzel Decorative and DM Mono, are under the SIL Open Font License (see tools/readme/vendor/fonts).
+The flags in the tiles are from flag-icons (MIT licence, see docs/flags).

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>APT // Master List: the type of the moving picture</title>
+<!-- render_hero.py photographs this at 2x on a transparent background. Cinzel Decorative and DM Mono, as on the Ringmast4r pages.
+     The numbers come from data/stats.json, which tools/build_list.py writes. The colours are the bands of the globe in hero.js. -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: transparent; }
+  .box { position: relative; width: 1200px; height: 630px; }
+  .key { position: absolute; left: 0; right: 0; top: 22px; text-align: center; white-space: nowrap;
+    font: 500 11.5px/1 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #e9dbe4; text-shadow: 0 0 6px #000, 0 0 12px #000; }
+  .key span { margin: 0 9px; }
+  .key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 0; box-shadow: 0 0 8px currentColor; background: currentColor; }
+  .name { position: absolute; left: 0; right: 0; top: 508px; text-align: center; white-space: nowrap;
+    font: 700 50px/1 'Cinzel Decorative', serif; letter-spacing: .05em; color: #fff; text-shadow: 0 0 28px rgba(217,71,159,.85), 0 0 8px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.6); }
+  .name b { font-weight: 700; color: #f07cc3; padding: 0 .12em; }
+  .tag { position: absolute; left: 0; right: 0; top: 580px; text-align: center;
+    font: 500 13px/1 'DM Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: #f1e4ec; text-shadow: 0 0 6px #000, 0 0 14px #000; }
+  .tag i { font-style: normal; color: #f07cc3; padding: 0 .5em; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="key" id="key"></div>
+  <div class="name">APT<b>//</b>Master List</div>
+  <div class="tag" id="tag"></div>
+</div>
+<script type="module">
+  const s = await (await fetch('../../data/stats.json')).json(), n = x => x.toLocaleString('en-US');
+  const named = ['China', 'Russia', 'Iran', 'North Korea'], count = Object.fromEntries(s.countries.map(c => [c.name, c.groups]));
+  const rest = s.countries.filter(c => !named.includes(c.name));
+  const key = [['#ff5a5f', `China ${n(count.China)}`], ['#5aa9ff', `Russia ${n(count.Russia)}`], ['#46d39a', `Iran ${n(count.Iran)}`], ['#ffb347', `North Korea ${n(count['North Korea'])}`],
+    ['#c9a0ff', `${rest.length} more countries ${n(rest.reduce((a, c) => a + c.groups, 0))}`], ['#ffffff', `crime ${n(s.crime)}`], ['#b48aa8', `other ${n(s.other)}`], ['#8d6f86', `no country named ${n(s.not_stated)}`]];
+  document.getElementById('key').innerHTML = key.map(([c, t]) => `<span><i style="color:${c}"></i>${t}</span>`).join('');
+  document.getElementById('tag').innerHTML = [`${n(s.groups)} threat groups`, `${n(s.names)} names`, 'one light for each group'].join('<i>·</i>');
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
